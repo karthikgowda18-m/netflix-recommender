@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Netflix Recommender</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated background particles -->
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1 class="logo"><i class="fas fa-film"></i> SMART NETFLIX RECOMMENDER</h1>
+            <p class="subtitle">INTELLIGENT MOVIE & TV SHOW RECOMMENDATIONS</p>
+        </div>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-container">
+                <div class="search-input-wrapper">
+                    <input type="text" id="searchInput" placeholder="Search for movies, TV shows, or genres..." autofocus>
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                <button id="searchBtn">
+                    <i class="fas fa-magic"></i>
+                    <span>Discover</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Loading Animation -->
+        <div class="loading" id="loading">
+            <div class="loading-spinner"></div>
+            <p>Finding perfect recommendations for you...</p>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results" class="results">
+            <!-- Main Result Card -->
+            <div class="result-card fade-in" id="mainResult" style="display: none;">
+                <h2 class="result-title" id="resultTitle"></h2>
+                <div id="netflixLink"></div>
+            </div>
+
+            <!-- Recommendations Section -->
+            <div class="recommendations-section" id="recommendationsSection" style="display: none;">
+                <h3 class="section-title">
+                    <i class="fas fa-star"></i>
+                    <span id="recommendationsTitle">Recommended For You</span>
+                </h3>
+                <div class="recommendations-grid" id="recommendations"></div>
+            </div>
+
+            <!-- Error Message -->
+            <div class="error-message" id="errorMessage" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
